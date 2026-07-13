@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Premium Dark Theme - + que Vencedores */
+    --background: 222 47% 6%;
+    --foreground: 45 30% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 45 30% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 45 30% 96%;
+
+    /* Blue Primary (+ que Vencedores) */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Muted Navy */
+    --secondary: 222 30% 15%;
+    --secondary-foreground: 45 30% 90%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 222 15% 55%;
+
+    /* Electric Accent */
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 30% 96%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Premium Colors */
+    --gold: 217 91% 60%;
+    --gold-light: 217 91% 68%;
+    --gold-dark: 217 80% 48%;
+    --navy-deep: 222 47% 4%;
+    --navy: 222 47% 8%;
+    --navy-light: 222 30% 15%;
+    --electric: 199 89% 48%;
+    --platinum: 220 15% 75%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 68%), hsl(217 80% 48%));
+    --gradient-premium: linear-gradient(135deg, hsl(222 47% 8%), hsl(222 30% 15%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 4%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(217 91% 60% / 0.15), transparent 70%);
+
+    /* Shadows */
+    --shadow-gold: 0 0 60px -15px hsl(217 91% 60% / 0.4);
+    --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+    --shadow-button: 0 10px 40px -10px hsl(217 91% 60% / 0.5);
+
+    /* Fonts */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 68%), hsl(217 91% 60%));
+  }
+
+  .bg-gradient-gold {
+    background-image: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 68%));
+  }
+
+  .bg-gradient-premium {
+    background-image: linear-gradient(135deg, hsl(222 47% 8%), hsl(222 30% 15%));
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 60px -15px hsl(217 91% 60% / 0.5);
+  }
+
+  .glow-gold-soft {
+    box-shadow: 0 0 100px -20px hsl(217 91% 60% / 0.3);
+  }
+
+  .border-gradient-gold {
+    border: 2px solid transparent;
+    background: linear-gradient(hsl(222 47% 8%), hsl(222 47% 8%)) padding-box,
+                linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 68%), hsl(217 80% 48%)) border-box;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl;
+    background: hsl(222 47% 8% / 0.8);
+  }
+
+  .glass-gold {
+    @apply backdrop-blur-xl;
+    background: linear-gradient(135deg, hsl(217 91% 60% / 0.1), hsl(217 91% 68% / 0.05));
+    border: 1px solid hsl(217 91% 60% / 0.2);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-gold {
+    animation: pulse-gold 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 20px hsl(217 91% 60% / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(217 91% 60% / 0.6); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px hsl(217 91% 60% / 0.5); }
+    to { text-shadow: 0 0 20px hsl(217 91% 60% / 0.8), 0 0 30px hsl(217 91% 60% / 0.4); }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
