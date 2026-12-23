@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Copiar código para a Klickpages</title>
+<title>Copiar códigos para a Klickpages</title>
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="estilo.css">
-<style>main{max-width:680px;margin:auto;padding:64px 20px}ol{list-style:decimal;padding-left:1.3em;margin:32px 0}li{padding:6px 0}h1{font-size:2.4rem;margin-bottom:20px}#ok{min-height:1.6em;margin-top:16px;font-weight:600}</style>
+<style>main{max-width:680px;margin:auto;padding:64px 20px}h1{font-size:2.4rem;margin-bottom:20px}h2{font-size:1.6rem;margin:40px 0 10px}.ok{min-height:1.6em;margin-top:16px;font-weight:600}</style>
 </head>
 <body>
 <main>
-<h1>Código do site para a Klickpages</h1>
-<p>O botão copia o código completo, com fotos, fontes e estilo.</p>
-<button class="botao" id="copiar" disabled>Carregando…</button>
-<p id="ok" role="status"></p>
-<ol>
-<li>Na Klickpages, abra a página da raiz e o elemento HTML.</li>
-<li>Apague todo o código que está lá.</li>
-<li>Cole (Ctrl+V), salve e publique.</li>
-</ol>
-<p class="nota">O código certo começa com <b>&lt;style&gt;html:has(#ias)</b>.</p>
+<h1>Códigos para a Klickpages</h1>
+<p>Cada botão copia um bloco completo. Depois, cole no elemento HTML da página indicada.</p>
+<h2>Site inteiro</h2>
+<p>Para a raiz, iasinstitute.com.br. Apague o código que está lá antes de colar.</p>
+<button class="botao" data-arquivo="klickpages.html" disabled>Carregando…</button>
+<p class="ok" role="status"></p>
+<h2>Página de links</h2>
+<p>Para iasinstitute.com.br/links. Apague o código que está lá antes de colar.</p>
+<button class="botao" data-arquivo="klickpages-links.html" disabled>Carregando…</button>
+<p class="ok" role="status"></p>
 </main>
 <script>
-const b = document.getElementById('copiar'), ok = document.getElementById('ok');
-fetch('klickpages.html', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => {
-  b.disabled = false; b.textContent = 'Copiar código';
-  b.onclick = () => navigator.clipboard.writeText(t).then(
-    () => { ok.textContent = 'Copiado. Agora cole na Klickpages.'; },
-    () => { ok.textContent = 'O navegador bloqueou a cópia. Permita o acesso à área de transferência e tente de novo.'; });
-}).catch(() => { b.textContent = 'Indisponível'; ok.textContent = 'Não foi possível carregar o código. Atualize a página.'; });
+document.querySelectorAll('[data-arquivo]').forEach((b) => {
+  const ok = b.nextElementSibling, nome = b.dataset.arquivo === 'klickpages.html' ? 'Copiar site inteiro' : 'Copiar página de links';
+  fetch(b.dataset.arquivo, { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => {
+    b.disabled = false; b.textContent = nome;
+    b.onclick = () => navigator.clipboard.writeText(t).then(
+      () => { document.querySelectorAll('.ok').forEach((o) => { o.textContent = ''; }); ok.textContent = 'Copiado. Agora cole na Klickpages.'; },
+      () => { ok.textContent = 'O navegador bloqueou a cópia. Permita o acesso à área de transferência e tente de novo.'; });
+  }).catch(() => { b.textContent = 'Indisponível'; ok.textContent = 'Não foi possível carregar o código. Atualize a página.'; });
+});
 </script>
 </body>
 </html>

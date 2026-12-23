@@ -109,10 +109,14 @@ dialog iframe{display:block;width:100%;height:min(74vh,746px);border:0}
 #eventos{margin-top:36px;border-top:3px solid var(--tinta)}
 #eventos li{display:grid;grid-template-columns:minmax(210px,1fr) 2.4fr 180px;gap:12px 40px;align-items:center;padding:24px 0;border-bottom:1px solid var(--linha)}
 #eventos li[hidden]{display:none}
-#eventos p{margin:0}#eventos h3{margin-bottom:6px}
+#eventos p{margin:0}#eventos h3{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px;text-wrap:wrap}
 #eventos .quando{color:var(--cinza)}
 .quando b{display:block;font-size:clamp(2rem,3.6vw,3rem);line-height:1;letter-spacing:-.04em;color:var(--tinta);margin-bottom:4px;white-space:nowrap}
 #eventos .botao{min-width:170px}
+.sinal{flex:none;width:34px;height:24px;margin-top:1px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);background:center/cover no-repeat}
+.sinal.br{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 42'%3E%3Cpath fill='%23009739' d='M0 0h60v42H0z'/%3E%3Cpath fill='%23FEDD00' d='M30 4.5 55 21 30 37.5 5 21z'/%3E%3Ccircle cx='30' cy='21' r='10' fill='%23012169'/%3E%3Cpath d='M20.600 17.800a25 25 0 0 1 18.600 7' fill='none' stroke='%23fff' stroke-width='1.800'/%3E%3C/svg%3E")}
+.sinal.es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 42'%3E%3Cpath fill='%23AA151B' d='M0 0h60v42H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10.500h60v21H0z'/%3E%3C/svg%3E")}
+.sinal.online{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 42'%3E%3Cpath fill='%23161514' d='M0 0h60v42H0z'/%3E%3Ccircle cx='30' cy='21' r='4.500' fill='%23fff'/%3E%3Cpath d='M22.500 13.500a10.600 10.600 0 0 0 0 15M37.500 13.500a10.600 10.600 0 0 1 0 15M16.500 7.500a19 19 0 0 0 0 27M43.500 7.500a19 19 0 0 1 0 27' fill='none' stroke='%23fff' stroke-width='3.200' stroke-linecap='round'/%3E%3C/svg%3E")}
 .em-breve{display:grid;grid-template-columns:minmax(210px,1fr) 2.4fr 180px;gap:16px 40px;align-items:center;margin-top:32px}
 .em-breve .link{min-width:170px}.em-breve li{padding:3px 0}
 

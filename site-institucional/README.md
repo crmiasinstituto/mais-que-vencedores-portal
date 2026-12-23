@@ -5,7 +5,7 @@ Site estático (HTML, CSS e JS, sem build), independente do portal + que Vencedo
 ## Publicar
 
 1. Edite `index.html`, `estilo.css` ou `site.js`.
-2. Rode `python3 gerar-klickpages.py`. Ele cria `klickpages.html`, um bloco único com fotos e fontes embutidas. Não edite esse arquivo à mão.
+2. Rode `python3 gerar-klickpages.py`. Ele cria `klickpages.html`, um bloco único com fotos e fontes embutidas. Também cria `klickpages-links.html`, a página `/links` (logo, agenda e atalhos). Não edite esses arquivos à mão.
 3. Publique a pasta no Netlify e use o botão de https://ias-instituto-site.netlify.app/copiar.html para copiar o bloco.
 4. Na Klickpages, substitua todo o conteúdo do elemento HTML da página inicial pelo bloco e publique. Não cole `index.html`: sem os arquivos ao lado, ele aparece sem estilo e sem fotos.
 
