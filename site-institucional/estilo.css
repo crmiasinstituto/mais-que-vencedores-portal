@@ -47,16 +47,18 @@ a{color:inherit}
 .numeros dd{font-size:clamp(2.6rem,5.6vw,4.8rem);font-weight:600;line-height:1;letter-spacing:-.04em;margin-bottom:10px}
 .numeros dt{color:var(--cinza);max-width:24ch;line-height:1.4}
 
-.valores{background:var(--vermelha);color:#fff}
-.missao{font-size:clamp(1.5rem,3.1vw,2.5rem);line-height:1.2;letter-spacing:-.02em;max-width:30ch;margin:1.4rem 0 3.2rem}
+.valores{position:relative;overflow:hidden;background:var(--preto);color:#fff}
+.valores .secao{position:relative}
+.valores-foto{position:absolute;right:0;top:0;width:56%;height:78%;object-fit:cover;object-position:50% 36%;-webkit-mask:linear-gradient(90deg,transparent,#000 55%),linear-gradient(#000 38%,transparent 94%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 55%) intersect,linear-gradient(#000 38%,transparent 94%)}
+.missao{font-size:clamp(1.5rem,3.1vw,2.5rem);line-height:1.2;letter-spacing:-.02em;max-width:23ch;margin:1.4rem 0 clamp(3.2rem,9vw,8rem)}
 .lista-valores{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.lista-valores li{border-top:2px solid #fff;padding-top:18px}
+.lista-valores li{border-top:3px solid var(--vermelha);padding-top:18px}
 .lista-valores h3{margin-bottom:10px}.lista-valores p{margin:0}
 .prioridades{display:grid;grid-template-columns:auto 1fr;gap:16px 48px;align-items:center;margin-top:56px}
 .prioridades p{max-width:18ch;margin:0}
-.prioridades ol{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:var(--vermelha)}
+.prioridades ol{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:var(--tinta)}
 .prioridades li{padding:18px 22px;font-size:clamp(1.2rem,2.2vw,1.8rem);font-weight:600;letter-spacing:-.02em;position:relative}
-.prioridades li+li::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;border:solid;border-width:2px 2px 0 0;rotate:45deg;translate:0 -50%}
+.prioridades li+li::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;border:solid var(--vermelha);border-width:2px 2px 0 0;rotate:45deg;translate:0 -50%}
 
 .cursos-topo{display:grid;grid-template-columns:1fr 1.2fr;gap:40px 72px;align-items:center}
 .cursos-topo img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -148,6 +150,8 @@ textarea{resize:vertical}form .nota{margin-top:12px}
 @media(max-width:760px){
   .capa-texto,.quem,.cursos-topo,.jornada>li,.duas,.alianca-capa,.imersao,.incluso,.isaac-texto,.contato .secao,.rodape .secao,.prioridades,.em-breve{grid-template-columns:1fr}
   .capa-foto{height:46vh}
+  .valores-foto{position:static;width:100%;height:auto;aspect-ratio:1/1;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+  .valores .secao{padding-top:0}
   .numeros{grid-template-columns:1fr}.numeros div{padding-bottom:18px;border-bottom:1px solid var(--linha)}.numeros dt{max-width:none}
   .prioridades ol{grid-template-columns:1fr 1fr}.prioridades li:nth-child(3)::before{display:none}.prioridades p{max-width:none}
   .videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado);scroll-padding-inline:var(--lado)}
